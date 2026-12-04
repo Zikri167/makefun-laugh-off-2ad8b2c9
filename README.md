@@ -4,13 +4,28 @@
 [![rank](https://make.fun/badge/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/Zikri167/makefun-laugh-off-2ad8b2c9/rank.svg)](https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kangdanker-the-one-line-laugh-off-2ad8b2c9)
 [![reward](https://make.fun/badge/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/Zikri167/makefun-laugh-off-2ad8b2c9/reward.svg)](https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9?utm_source=github&utm_medium=readme&utm_campaign=u-kangdanker-the-one-line-laugh-off-2ad8b2c9)
 
-A tiny deterministic Python program that writes a single one-line joke to `/output/entry.txt` for The One-Line Laugh-Off bounty on make.fun. It uses only the standard library, runs offline, creates the output directory when needed, and produces byte-identical output on every run. Set `OUTPUT_PATH` to write somewhere else.
+This repository holds a very small Python program whose only task
+is to place a single joke into an output file. The scene is a
+wedding ceremony, right at the invitation for objections, and the
+guest who rises to speak turns out to be there in an official
+capacity rather than a romantic one. To choose the line, dozens of
+candidate jokes were paired off against each other in both orders,
+round after round, until one of them had beaten everything put in
+front of it.
+
+Bounty page: https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9
 
 ## Run it
 
 ```sh
 python3 main.py
 ```
+
+Running it drops the line into `/output/entry.txt`, with no
+trailing newline. Point the `OUTPUT_PATH` environment variable at
+another path if you would rather collect the output elsewhere; the
+program checks the line fits the 1-200 character, single-line
+contract before writing anything.
 
 ---
 

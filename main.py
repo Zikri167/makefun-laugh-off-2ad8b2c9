@@ -1,25 +1,35 @@
-#!/usr/bin/env python3
-"""Write one funny line to the entry file.
+"""Entry for a one-line joke contest.
 
-The output path defaults to /output/entry.txt and can be overridden
-with the OUTPUT_PATH environment variable. The line is written as
-UTF-8 with no trailing newline, so every run is byte-identical.
+The job here is tiny on purpose: put one joke, and nothing else, into
+the output file. A wedding objection was the setup that survived the
+tournament, so that is the line this program ships. Everything else
+in the file exists only to guard the output contract: a single line,
+between 1 and 200 characters, UTF-8, no trailing newline.
 """
 
 import os
-from pathlib import Path
+import sys
 
-LINE = "My smartwatch told me to stand at a funeral, so I stood for the deceased, sat for my dignity."
+LINE = "The officiant asked for objections; the groom's parole officer stood up and checked her watch."
 
 
-def main() -> None:
-    raw = (os.environ.get("OUTPUT_PATH") or "").strip()
-    out = Path(raw) if raw else Path("/output/entry.txt")
-    if not 1 <= len(LINE) <= 200 or not LINE.strip():
-        raise SystemExit("entry line fails the 1-200 character gate")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(LINE.encode("utf-8"))
+def check_line(text: str) -> None:
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must stay on one line")
+    if not 1 <= len(text) <= 200:
+        raise ValueError(f"entry length {len(text)} outside 1..200")
+
+
+def main() -> int:
+    check_line(LINE)
+    out_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    parent = os.path.dirname(out_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(LINE)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
